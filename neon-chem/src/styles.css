@@ -1,0 +1,153 @@
+:root {
+  --bg: #05060f;
+  --bg-2: #0a0d1f;
+  --cyan: #00f5ff;
+  --magenta: #ff00e5;
+  --violet: #8b5cf6;
+  --text: #e6f7ff;
+  --muted: #8aa3c7;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Rajdhani", system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(0,245,255,.15), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(255,0,229,.15), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 28px; margin-bottom: 24px;
+  border: 1px solid rgba(0,245,255,.25);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0,245,255,.06), rgba(255,0,229,.06));
+  box-shadow: 0 0 24px rgba(0,245,255,.15);
+}
+.brand {
+  font-family: "Orbitron", sans-serif; font-weight: 900; letter-spacing: 2px;
+  font-size: 22px;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 14px rgba(0,245,255,.35);
+}
+.hero {
+  text-align: center; padding: 36px 16px 24px;
+}
+.hero h1 {
+  font-family: "Orbitron", sans-serif; font-size: clamp(28px, 5vw, 48px);
+  margin: 0 0 10px;
+  background: linear-gradient(90deg, #00f5ff, #8b5cf6, #ff00e5);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 24px rgba(139,92,246,.35);
+}
+.hero p { color: var(--muted); margin: 0; }
+
+.section-title {
+  font-family: "Orbitron", sans-serif; letter-spacing: 2px;
+  margin: 28px 0 16px; color: #b9f3ff;
+  text-shadow: 0 0 12px rgba(0,245,255,.35);
+}
+
+.lesson-grid {
+  display: grid; gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+@media (max-width: 520px) { .lesson-grid { grid-template-columns: 1fr; } }
+
+.lesson-card {
+  position: relative; cursor: pointer; padding: 22px 20px;
+  border-radius: 16px; overflow: hidden;
+  background: linear-gradient(140deg, rgba(0,245,255,.08), rgba(255,0,229,.08));
+  border: 1px solid rgba(0,245,255,.35);
+  box-shadow: 0 0 18px rgba(0,245,255,.18), inset 0 0 12px rgba(255,0,229,.08);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.lesson-card::before {
+  content: ""; position: absolute; inset: -1px; border-radius: 16px;
+  background: linear-gradient(120deg, rgba(0,245,255,.4), rgba(255,0,229,.4));
+  filter: blur(18px); opacity: .25; z-index: -1;
+}
+.lesson-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,0,229,.6);
+  box-shadow: 0 0 28px rgba(0,245,255,.35), 0 0 28px rgba(255,0,229,.25);
+}
+.lesson-num {
+  font-family: "Orbitron", sans-serif; font-size: 12px; letter-spacing: 3px;
+  color: var(--cyan); text-shadow: 0 0 8px rgba(0,245,255,.5);
+}
+.lesson-card h3 {
+  font-family: "Orbitron", sans-serif; font-size: 18px; margin: 8px 0 10px;
+  color: #fff; text-shadow: 0 0 10px rgba(0,245,255,.55);
+}
+.lesson-card p {
+  color: #cfe6ff; margin: 0; font-size: 14px; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.lesson-more {
+  display: inline-block; margin-top: 12px; font-family: "Orbitron", sans-serif;
+  font-size: 12px; letter-spacing: 2px; color: var(--magenta);
+  text-shadow: 0 0 8px rgba(255,0,229,.6);
+}
+
+.state {
+  text-align: center; padding: 30px; color: var(--muted);
+  border: 1px dashed rgba(0,245,255,.25); border-radius: 12px;
+}
+
+/* Modal */
+.lm-overlay {
+  position: fixed; inset: 0; z-index: 9999; overflow-y: auto;
+  background:
+    radial-gradient(900px 500px at 50% 0%, rgba(0,245,255,.2), transparent 60%),
+    rgba(2,4,15,.85);
+  animation: lmFade .2s ease;
+  padding: 40px 16px;
+}
+@keyframes lmFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes lmPop { from { transform: translateY(10px) scale(.98); opacity:0 } to { transform: none; opacity: 1 } }
+.lm-card {
+  position: relative; max-width: 860px; margin: 0 auto; padding: 28px;
+  border-radius: 18px; background: linear-gradient(140deg, #0b0f25, #11052a);
+  border: 1px solid rgba(0,245,255,.5);
+  box-shadow: 0 0 30px rgba(0,245,255,.45), 0 0 60px rgba(255,0,229,.2);
+  animation: lmPop .25s ease;
+}
+.lm-num { font-family: "Orbitron", sans-serif; color: var(--cyan); letter-spacing: 3px; font-size: 12px; }
+.lm-title {
+  font-family: "Orbitron", sans-serif; font-size: 24px; margin: 6px 0 14px;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lm-divider {
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(0,245,255,.6), transparent);
+  margin: 10px 0 18px;
+}
+.lm-body { color: #e6f7ff; line-height: 1.7; font-size: 16px; }
+.lm-body code, .lm-body pre {
+  background: rgba(0,245,255,.08); color: #b9f3ff;
+  padding: 2px 6px; border-radius: 6px; font-family: ui-monospace, Menlo, monospace;
+}
+.lm-body pre { padding: 12px; overflow-x: auto; }
+.lm-body h1, .lm-body h2, .lm-body h3 {
+  font-family: "Orbitron", sans-serif; color: #fff;
+  text-shadow: 0 0 8px rgba(0,245,255,.4);
+}
+.lm-body a { color: var(--magenta); }
+.lm-body img { max-width: 100%; border-radius: 8px; }
+.lm-close {
+  position: absolute; top: 12px; right: 14px;
+  background: transparent; color: var(--cyan); border: 1px solid rgba(0,245,255,.4);
+  width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 18px;
+  transition: all .2s ease;
+}
+.lm-close:hover { color: var(--magenta); border-color: var(--magenta); box-shadow: 0 0 14px rgba(255,0,229,.5); }
